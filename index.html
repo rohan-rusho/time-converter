@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Converter - Free Online Tool</title>
+<meta name="description" content="Convert between seconds, minutes, hours, days, weeks and years.">
+<style>*{box-sizing:border-box}body{font-family:'Courier New',monospace;background:#000000;color:#00ff66;margin:0;line-height:1.5;color-scheme:dark}header{background:#0a0a0a;color:#00ff66;text-align:center;padding:36px 16px 28px;border-bottom:3px solid #00ff66;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:680px;margin:0 auto;padding:16px}.card{background:#0a0a0a;border:1px solid #14532d;border-radius:0px;padding:20px;box-shadow:none;margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #14532d;border-radius:0px;font-size:16px;background:#0a0a0a;color:#00ff66}textarea{min-height:120px;resize:vertical}button{background:#00ff66;color:#000000;border:none;padding:12px 20px;border-radius:0px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#00cc44}button.secondary{background:#14532d;margin-top:8px}.result{margin-top:16px;background:#03170a;border-left:4px solid #00ff66;padding:12px 16px;border-radius:0px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#050505;border:1px solid #14532d;border-radius:0px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#00b347;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #14532d;padding:6px 8px;text-align:left}th{background:#03170a}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#00b347;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:0px;border:1px solid #14532d;margin-top:12px}.pill{display:inline-block;background:#03170a;color:#00ff66;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Time Converter</h1><p>Convert between seconds, minutes, hours, days, weeks and years.</p></header>
+<main>
+<div class="card">
+<label for="amount">Amount</label><input type="number" id="amount" value="1" step="any">
+<label for="fromUnit">From</label><select id="fromUnit"><option value="s">Seconds</option><option value="ms">Milliseconds</option><option value="min">Minutes</option><option value="h">Hours</option><option value="day">Days</option><option value="week">Weeks</option><option value="month">Months</option><option value="year">Years</option></select>
+<label for="toUnit">To</label><select id="toUnit"><option value="s">Seconds</option><option value="ms">Milliseconds</option><option value="min">Minutes</option><option value="h">Hours</option><option value="day">Days</option><option value="week">Weeks</option><option value="month">Months</option><option value="year">Years</option></select>
+<div id="result" class="result"><div class="row"><span>Result</span><b id="resultVal"></b></div></div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Convert between seconds, minutes, hours, days, weeks and years.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Time Converter - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+var UNITS = [["s","Seconds",1],["ms","Milliseconds",0.001],["min","Minutes",60],["h","Hours",3600],["day","Days",86400],["week","Weeks",604800],["month","Months",2629746],["year","Years",31556952]];
+function convert(amount, from, to){
+  var fu = null, tu = null;
+  for (var i = 0; i < UNITS.length; i++) {
+    if (UNITS[i][0] === from) fu = UNITS[i][2];
+    if (UNITS[i][0] === to) tu = UNITS[i][2];
+  }
+  return amount * fu / tu;
+}
+function render(){
+  var amount = parseFloat(document.getElementById('amount').value);
+  if (isNaN(amount)) amount = 0;
+  var from = document.getElementById('fromUnit').value;
+  var to = document.getElementById('toUnit').value;
+  var r = convert(amount, from, to);
+  document.getElementById('resultVal').textContent = String(Math.round(r * 1000000) / 1000000);
+}
+document.getElementById('amount').addEventListener('input', render);
+document.getElementById('fromUnit').addEventListener('change', render);
+document.getElementById('toUnit').addEventListener('change', render);
+document.getElementById('toUnit').selectedIndex = 1;
+render();
+globalThis.__tool = { kind: 'converter', convert: convert, units: ["s","ms","min","h","day","week","month","year"] };
+</script>
+</body>
+</html>
